@@ -3,6 +3,7 @@ package telenotify
 import (
 	"context"
 	"fmt"
+	"strconv"
 	"time"
 
 	tgbotapi "github.com/go-telegram-bot-api/telegram-bot-api/v5"
@@ -12,6 +13,7 @@ import (
 // Defined here to allow test substitution without a real Telegram connection.
 type BotSender interface {
 	Send(c tgbotapi.Chattable) (tgbotapi.Message, error)
+	MakeRequest(endpoint string, params tgbotapi.Params) (*tgbotapi.APIResponse, error)
 }
 
 // Client sends Telegram notifications. Construct with New().
@@ -154,6 +156,24 @@ func (c *Client) Send(ctx context.Context, subject, body string, opts ...SendOpt
 }
 
 func (c *Client) sendToTarget(target ChatTarget, text string, so *sendOpts) error {
+	// Forum topic: tgbotapi v5.5.1 does not support MessageThreadID natively,
+	// so we call MakeRequest directly with message_thread_id in params.
+	if target.threadID != 0 {
+		params := tgbotapi.Params{
+			"chat_id":            strconv.FormatInt(target.id, 10),
+			"text":               text,
+			"parse_mode":         so.parseMode,
+			"message_thread_id":  strconv.Itoa(target.threadID),
+		}
+		if so.disablePreview {
+			params["disable_web_page_preview"] = "true"
+		}
+		if _, err := c.bot.MakeRequest("sendMessage", params); err != nil {
+			return fmt.Errorf("telenotify: send to thread: %w", err)
+		}
+		return nil
+	}
+
 	var msg tgbotapi.MessageConfig
 	if target.isUsername() {
 		msg = tgbotapi.NewMessageToChannel(target.username, text)

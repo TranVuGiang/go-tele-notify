@@ -12,8 +12,9 @@ import (
 
 // mockSender records the last message sent and optionally returns an error.
 type mockSender struct {
-	sent []tgbotapi.MessageConfig
-	err  error
+	sent    []tgbotapi.MessageConfig
+	params  []tgbotapi.Params
+	err     error
 }
 
 func (m *mockSender) Send(c tgbotapi.Chattable) (tgbotapi.Message, error) {
@@ -21,6 +22,11 @@ func (m *mockSender) Send(c tgbotapi.Chattable) (tgbotapi.Message, error) {
 		m.sent = append(m.sent, msg)
 	}
 	return tgbotapi.Message{}, m.err
+}
+
+func (m *mockSender) MakeRequest(_ string, params tgbotapi.Params) (*tgbotapi.APIResponse, error) {
+	m.params = append(m.params, params)
+	return &tgbotapi.APIResponse{Ok: true}, m.err
 }
 
 func newTestClient(t *testing.T, mock *mockSender, opts ...telenotify.Option) *telenotify.Client {
