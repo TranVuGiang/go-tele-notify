@@ -7,7 +7,7 @@ import (
 
 	tgbotapi "github.com/go-telegram-bot-api/telegram-bot-api/v5"
 
-	telenotify "github.com/Gaian-Network/go-tele-notify"
+	telenotify "github.com/TranVuGiang/go-tele-notify"
 )
 
 // mockSender records the last message sent and optionally returns an error.

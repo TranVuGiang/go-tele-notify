@@ -15,7 +15,7 @@ A lightweight Go library for sending Telegram notifications. Zero external depen
 ## Installation
 
 ```bash
-go get github.com/Gaian-Network/go-tele-notify
+go get github.com/TranVuGiang/go-tele-notify
 ```
 
 Requires **Go 1.22+**.
@@ -29,7 +29,7 @@ import (
     "context"
     "log"
 
-    telenotify "github.com/Gaian-Network/go-tele-notify"
+    telenotify "github.com/TranVuGiang/go-tele-notify"
 )
 
 func main() {

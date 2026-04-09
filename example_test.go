@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	telenotify "github.com/Gaian-Network/go-tele-notify"
+	telenotify "github.com/TranVuGiang/go-tele-notify"
 )
 
 func ExampleClient_Send_default() {

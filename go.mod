@@ -1,4 +1,4 @@
-module github.com/Gaian-Network/go-tele-notify
+module github.com/TranVuGiang/go-tele-notify
 
 go 1.22
 
