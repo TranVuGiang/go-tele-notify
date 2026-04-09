@@ -1,4 +1,4 @@
-# go-tele-notify
+# Go Telegram Notifications
 
 A lightweight Go library for sending Telegram notifications. Zero external dependencies beyond the official Telegram Bot API wrapper.
 
